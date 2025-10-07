@@ -127,19 +127,24 @@ public class NumberTriangle {
         NumberTriangle top = null;
         String line = br.readLine();
         String nextLine = br.readLine();
-        while (nextLine != null) {
+        boolean flag = true;
+        while (nextLine != null){
             List<Integer> nums = NumberParser.toNumsArray(line);
             List<Integer> nums1 = NumberParser.toNumsArray(nextLine);
             for (int i = 0; i < nums.size(); i++) {
                 NumberTriangle curr = new NumberTriangle(nums.get(i));
                 curr.setLeft(new NumberTriangle(nums1.get(i)));
                 curr.setRight(new NumberTriangle(nums1.get(i + 1)));
+                if (flag){
+                    top = curr;
+                    flag = false;
+                }
             }
-        }
-        System.out.println(line);
         //read the next line
         line = br.readLine();
         nextLine = br.readLine();
+        }
+        System.out.println(line);
         br.close();
         return top;
     }
